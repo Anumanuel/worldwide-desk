@@ -31,7 +31,10 @@
           var typing = document.createElement('li');
           typing.className = 'msg msg--out msg--typing is-shown';
           typing.innerHTML = '<i></i><i></i><i></i>';
-          chatBody.insertBefore(typing, m);
+          // overlay the indicator at the (still invisible) message's position: no layout shift
+          typing.style.top = m.offsetTop + 'px';
+          typing.style.right = (chatBody.clientWidth - (m.offsetLeft + m.offsetWidth)) + 'px';
+          chatBody.appendChild(typing);
           setTimeout(function () { typing.remove(); m.classList.add('is-shown'); mi++; setTimeout(nextMsg, 1000); }, 1200);
         } else {
           m.classList.add('is-shown'); mi++; setTimeout(nextMsg, 900);

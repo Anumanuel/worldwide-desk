@@ -1948,3 +1948,9 @@ html.reveal-fallback .process__dot, html.no-motion .process__dot { background: v
 .orbit__glow { filter: none; background: radial-gradient(closest-side, rgba(45, 212, 191, .24), rgba(45, 212, 191, 0)); }
 /* decorative loops pause while their section is off screen (set by main.js) */
 .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
+/* form fields align to the top of their row (hints under one field no longer push its neighbour down) */
+.field { align-content: start; }
+.form-grid { align-items: start; }
+/* chat: typing indicator is overlaid where the next message will appear, so the chat never changes height */
+.chat__body { position: relative; }
+.chat__body .msg--typing { position: absolute; margin: 0; }
